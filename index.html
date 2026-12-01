@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EARnpreneurs</title>
+<meta name="description" content="EARnpreneurs: an inclusive enterprise platform for entrepreneurs with special needs and micro and small businesses in Nigeria.">
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: multi-page foundation site. Each page opens with a photo banner + breadcrumb; content sits on white / soft-green bands; forest + gold accents. */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f3f6f4;
+  --ink: #13201b;
+  --ink-soft: #52615a;
+  --line: #dde5e0;
+  --forest: #0d3b2e;
+  --forest-2: #0a2e24;
+  --emerald: #17694a;
+  --gold: #c8962e;
+  --gold-soft: #f5ead2;
+  --card: #ffffff;
+  --on-dark-soft: #c6d6ce;
+  --err: #b42318;
+  --ok: #17694a;
+  --display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --base: 17px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1613; --bg-alt: #111f1a; --ink: #ecf3ef; --ink-soft: #a5b8ae; --line: #22362e;
+    --forest: #0a2a21; --forest-2: #071f18; --emerald: #4cbf8c; --gold: #e0b252; --gold-soft: #2c2512;
+    --card: #13231d; --on-dark-soft: #b9cbc2; --err: #ff8a7a; --ok: #4cbf8c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1613; --bg-alt: #111f1a; --ink: #ecf3ef; --ink-soft: #a5b8ae; --line: #22362e;
+  --forest: #0a2a21; --forest-2: #071f18; --emerald: #4cbf8c; --gold: #e0b252; --gold-soft: #2c2512;
+  --card: #13231d; --on-dark-soft: #b9cbc2; --err: #ff8a7a; --ok: #4cbf8c; color-scheme: dark;
+}
+
+html { font-size: var(--base); }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.65; }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+p { margin: 0; }
+a { color: var(--emerald); }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 88px; }
+.alt { background: var(--bg-alt); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--emerald); margin-bottom: 16px; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
+.h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; }
+.lede { color: var(--ink-soft); font-size: 1.06rem; max-width: 62ch; }
+.muted { color: var(--ink-soft); }
+.stack > * + * { margin-top: 16px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: .96rem; text-decoration: none; padding: 14px 26px; min-height: 50px; border: 2px solid transparent; border-radius: 4px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.btn-gold { background: var(--gold); color: #1a1405; }
+.btn-gold:hover { background: #b5841f; }
+.btn-forest { background: #0d3b2e; color: #fff; }
+.btn-forest:hover { background: #17694a; }
+.btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; }
+.btn-ghost:hover { background: #fff; color: #0d3b2e; }
+.btn-line { border-color: var(--emerald); color: var(--emerald); background: transparent; }
+.btn-line:hover { background: var(--emerald); color: #fff; }
+.btn-sm { padding: 9px 16px; min-height: 40px; font-size: .88rem; }
+.arrow::after { content: "→"; font-weight: 400; }
+.textlink { font-family: var(--display); font-weight: 700; color: var(--emerald); text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 44px; }
+.sec-head > div { max-width: 660px; }
+.sec-head h2 { margin-bottom: 14px; }
+
+/* Utility bar + header */
+.utility { background: var(--forest-2); color: var(--on-dark-soft); font-size: .82rem; }
+.utility .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; padding-block: 8px; }
+.utility strong { color: #fff; font-weight: 600; }
+.sizer { display: flex; align-items: center; gap: 6px; }
+.sizer button { font-family: var(--display); font-weight: 700; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 3px; min-width: 34px; height: 28px; cursor: pointer; }
+.sizer button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1a1405; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; align-items: center; gap: 20px; min-height: 78px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex: none; }
+.logo-mark { width: 44px; height: 44px; border-radius: 50%; background: #0d3b2e; display: grid; place-items: center; position: relative; flex: none; }
+.logo-mark::after { content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: #c8962e; right: 4px; top: 4px; }
+.logo-mark span { color: #fff; font-family: var(--display); font-weight: 800; font-size: 1.2rem; }
+.logo-text { font-family: var(--display); font-weight: 800; font-size: 1.28rem; letter-spacing: -.02em; line-height: 1; }
+.logo-text b { color: var(--gold); }
+.logo-text small { display: block; font-family: var(--body); font-weight: 500; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
+nav.main { display: flex; gap: 0; margin-left: auto; }
+nav.main a { font-family: var(--display); font-weight: 600; font-size: .9rem; color: var(--ink); text-decoration: none; padding: 10px 11px; position: relative; white-space: nowrap; }
+nav.main a::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 4px; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform .2s; }
+nav.main a:hover::after, nav.main a.active::after { transform: scaleX(1); }
+nav.main a.active { color: var(--emerald); }
+.head-actions { display: flex; align-items: center; gap: 14px; flex: none; }
+.head-actions .login { font-family: var(--display); font-weight: 700; color: var(--ink); text-decoration: none; font-size: .9rem; }
+.head-actions .btn { padding: 10px 18px; min-height: 42px; }
+.cart-link { position: relative; color: var(--ink); display: grid; place-items: center; width: 42px; height: 42px; text-decoration: none; }
+.cart-count { position: absolute; top: 2px; right: 0; background: var(--gold); color: #1a1405; font-size: .68rem; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; padding: 0 4px; }
+.menu-btn { display: none; background: #0d3b2e; color: #fff; border: 0; border-radius: 4px; padding: 10px 16px; font-family: var(--display); font-weight: 700; cursor: pointer; }
+@media (max-width: 1140px) {
+  .menu-btn { display: inline-flex; }
+  nav.main { display: none; }
+  .head-actions { margin-left: auto; }
+  .head-actions .login, .head-actions .btn { display: none; }
+  header.site .wrap { flex-wrap: wrap; }
+  header.site.open nav.main { display: flex; flex-direction: column; width: 100%; margin: 0; padding-bottom: 12px; order: 5; }
+  header.site.open nav.main a { padding: 13px 0; border-top: 1px solid var(--line); }
+  header.site.open nav.main a::after { display: none; }
+  header.site.open .mobile-extra { display: flex; }
+}
+.mobile-extra { display: none; gap: 12px; padding-top: 12px; }
+.mobile-extra .btn { flex: 1; }
+
+/* Page banner */
+.banner { position: relative; color: #fff; background: #0d3b2e; padding: 0; }
+.banner-media { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.banner-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,36,28,.94), rgba(8,36,28,.7) 60%, rgba(8,36,28,.45)); }
+.banner .wrap { position: relative; padding-block: 72px 76px; }
+.crumbs { font-size: .85rem; color: #c3d3cb; margin-bottom: 18px; }
+.crumbs a { color: #fff; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.banner h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 800; color: #fff; max-width: 18ch; margin-bottom: 16px; }
+.banner p { color: #dbe7e1; font-size: 1.1rem; max-width: 56ch; }
+
+/* Home hero */
+.hero { position: relative; color: #fff; padding: 0; background: #0d3b2e; }
+.hero-media { position: absolute; inset: 0; background: url("img/hero.jpg") center 30% / cover no-repeat; }
+.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,36,28,.94) 0%, rgba(8,36,28,.82) 42%, rgba(8,36,28,.25) 100%); }
+.hero .wrap { position: relative; padding-block: 116px 170px; }
+.hero-copy { max-width: 640px; }
+.hero .eyebrow, .banner .eyebrow, .dark .eyebrow { color: #e0b252; }
+.hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.1rem); font-weight: 800; color: #fff; margin-bottom: 22px; }
+.hero h1 em { font-style: normal; color: #e0b252; }
+.hero p { font-size: 1.15rem; color: #dbe7e1; max-width: 52ch; margin-bottom: 36px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+.quick { position: relative; z-index: 2; margin-top: -90px; }
+.quick-card { background: var(--card); box-shadow: 0 24px 60px -24px rgba(8,36,28,.35); display: grid; grid-template-columns: repeat(3, 1fr); border-top: 4px solid var(--gold); }
+.quick-card a { display: flex; gap: 18px; padding: 30px 32px; text-decoration: none; color: var(--ink); transition: background .2s; }
+.quick-card a + a { border-left: 1px solid var(--line); }
+.quick-card a:hover { background: var(--bg-alt); }
+.quick-card .num { font-family: var(--display); font-weight: 800; color: var(--gold); font-size: .85rem; letter-spacing: .1em; padding-top: 4px; }
+.quick-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.quick-card p { color: var(--ink-soft); font-size: .93rem; }
+.facts { padding-block: 72px 16px; }
+.facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.fact { border-left: 2px solid var(--gold); padding-left: 20px; }
+.fact strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 3.6vw, 2.7rem); color: var(--emerald); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fact span { color: var(--ink-soft); font-size: .95rem; }
+
+/* Split blocks */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.media-frame { position: relative; }
+.media-frame img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.media-frame.wide img { aspect-ratio: 4/3; }
+.media-frame::before { content: ""; position: absolute; left: -18px; bottom: -18px; width: 55%; height: 55%; background: var(--gold); z-index: -1; }
+.media-frame .badge { position: absolute; right: -20px; bottom: 40px; background: #0d3b2e; color: #fff; padding: 22px 26px; max-width: 250px; font-family: var(--display); font-weight: 700; font-size: 1.02rem; line-height: 1.35; }
+.media-frame .badge span { display: block; color: #e0b252; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+.split h2 { margin-bottom: 20px; }
+.split .lede { margin-bottom: 26px; }
+.ticks { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 14px; }
+.ticks li { display: flex; gap: 14px; align-items: flex-start; }
+.ticks li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--gold-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23a8771a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+
+/* Cards */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.prog { background: var(--card); display: flex; flex-direction: column; text-decoration: none; color: var(--ink); transition: transform .25s, box-shadow .25s; border: 1px solid var(--line); }
+.prog:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(8,36,28,.35); }
+.prog .ph { overflow: hidden; }
+.prog img { width: 100%; aspect-ratio: 3/2; object-fit: cover; transition: transform .5s; }
+.prog:hover img { transform: scale(1.04); }
+.prog .body { padding: 26px 26px 28px; display: flex; flex-direction: column; flex: 1; }
+.kicker { font-family: var(--display); font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.prog h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.prog p { color: var(--ink-soft); font-size: .96rem; margin-bottom: 22px; }
+.prog .textlink { margin-top: auto; align-self: flex-start; }
+.box { background: var(--card); border: 1px solid var(--line); padding: 28px; }
+.box h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.box p { color: var(--ink-soft); font-size: .95rem; }
+.box svg { color: var(--emerald); margin-bottom: 14px; }
+.box .btn { margin-top: 18px; }
+.box.feature { border-top: 3px solid var(--gold); }
+
+/* Dark band */
+.dark { position: relative; color: #fff; background: #0d3b2e; }
+.dark-media { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.dark-media::after { content: ""; position: absolute; inset: 0; background: rgba(8,36,28,.88); }
+.dark .wrap { position: relative; }
+.dark h2, .dark h3 { color: #fff; }
+.dark .lede { color: #d3e1da; }
+.journey { list-style: none; margin: 48px 0 52px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: j; border-top: 1px solid rgba(255,255,255,.22); }
+.journey li { counter-increment: j; padding: 28px 28px 0 0; position: relative; }
+.journey li::before { content: counter(j, decimal-leading-zero); position: absolute; top: -15px; left: 0; background: #c8962e; color: #1a1405; font-family: var(--display); font-weight: 800; font-size: .8rem; padding: 6px 10px; }
+.journey h3 { font-size: 1.12rem; margin: 12px 0 8px; }
+.journey p { color: #c3d3cb; font-size: .94rem; }
+.dark .note-line { color: #c3d3cb; font-size: .95rem; }
+.journey.light { border-top-color: var(--line); }
+.journey.light h3 { color: var(--ink); }
+.journey.light p { color: var(--ink-soft); }
+
+/* People tiles */
+.person { position: relative; overflow: hidden; color: #fff; min-height: 400px; display: flex; align-items: flex-end; text-decoration: none; background: #0d3b2e; }
+.person img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.person:hover img { transform: scale(1.05); }
+.person::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,36,28,0) 35%, rgba(8,36,28,.92) 100%); }
+.person div { position: relative; z-index: 1; padding: 26px; }
+.person h3 { font-size: 1.22rem; color: #fff; margin-bottom: 8px; }
+.person p { font-size: .92rem; color: #dbe7e1; }
+
+/* Products */
+.product { background: var(--card); display: flex; flex-direction: column; border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: box-shadow .2s; }
+.product:hover { box-shadow: 0 18px 36px -24px rgba(8,36,28,.4); }
+.product img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.product .body { padding: 16px 18px 20px; display: grid; gap: 3px; }
+.product .cat { font-size: .72rem; font-family: var(--display); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.product h3 { font-size: 1.04rem; }
+.product .seller { color: var(--ink-soft); font-size: .86rem; }
+.product .price { font-family: var(--display); font-weight: 800; font-size: 1.12rem; color: var(--emerald); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.sell-card { background: #0d3b2e; color: #fff; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.sell-card h3 { color: #fff; font-size: 1.45rem; }
+.sell-card p { color: #c3d3cb; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.chip { font-family: var(--display); font-weight: 600; font-size: .9rem; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 18px; border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.note { color: var(--ink-soft); font-size: .85rem; margin-top: 18px; }
+
+/* Product detail */
+.pd { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: start; }
+.pd-img img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.pd h1 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 800; margin: 6px 0 10px; }
+.pd .price { font-family: var(--display); font-weight: 800; font-size: 1.9rem; color: var(--emerald); margin: 18px 0; font-variant-numeric: tabular-nums; }
+.qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); }
+.qty button { width: 48px; height: 50px; background: transparent; border: 0; font-size: 1.3rem; color: var(--ink); cursor: pointer; }
+.qty output { min-width: 40px; text-align: center; font-family: var(--display); font-weight: 700; }
+.pd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 30px; }
+.seller-box { display: flex; gap: 16px; align-items: center; padding: 20px; background: var(--bg-alt); margin-bottom: 20px; }
+.seller-box .av { width: 52px; height: 52px; border-radius: 50%; background: #0d3b2e; color: #fff; display: grid; place-items: center; font-family: var(--display); font-weight: 800; flex: none; }
+.seller-box b { display: block; }
+.seller-box span { color: var(--ink-soft); font-size: .9rem; }
+.meta-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: var(--ink-soft); font-size: .95rem; }
+.meta-list b { color: var(--ink); }
+
+/* Cart */
+.cart-layout { display: grid; grid-template-columns: 1.4fr .8fr; gap: 40px; align-items: start; }
+.cart-item { display: grid; grid-template-columns: 90px 1fr auto; gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.cart-item img { width: 90px; height: 90px; object-fit: cover; }
+.cart-item h3 { font-size: 1.02rem; }
+.cart-item .muted { font-size: .88rem; }
+.cart-item .right { text-align: right; display: grid; gap: 6px; justify-items: end; }
+.linkbtn { background: none; border: 0; color: var(--err); font: inherit; font-size: .86rem; cursor: pointer; text-decoration: underline; padding: 0; }
+.summary { background: var(--bg-alt); padding: 28px; }
+.summary .row { display: flex; justify-content: space-between; padding: 8px 0; font-variant-numeric: tabular-nums; }
+.summary .total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 16px; font-family: var(--display); font-weight: 800; font-size: 1.2rem; }
+.summary .btn { width: 100%; margin-top: 18px; }
+.empty { text-align: center; padding: 48px 20px; border: 1.5px dashed var(--line); }
+
+/* Forms */
+.form-card { background: var(--card); border: 1px solid var(--line); padding: clamp(22px, 4vw, 40px); }
+.field { display: grid; gap: 8px; margin-bottom: 18px; min-width: 0; }
+.field label, .field legend { font-family: var(--display); font-weight: 700; font-size: .95rem; }
+.hint { font-size: .86rem; color: var(--ink-soft); }
+input[type="text"], input[type="password"], input[type="date"], input[type="number"], select, textarea { font: inherit; font-size: 1rem; width: 100%; box-sizing: border-box; padding: 12px 15px; min-height: 50px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); }
+textarea { min-height: 120px; resize: vertical; }
+input[type="file"] { font: inherit; font-size: .92rem; color: var(--ink-soft); max-width: 100%; }
+input:focus, select:focus, textarea:focus { border-color: var(--emerald); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--emerald) 20%, transparent); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; }
+.choice span { display: flex; align-items: center; justify-content: center; min-height: 52px; border: 1.5px solid var(--line); border-radius: 4px; font-family: var(--display); font-weight: 700; cursor: pointer; text-align: center; padding: 8px; }
+.choice input:checked + span { border-color: var(--emerald); background: color-mix(in srgb, var(--emerald) 10%, transparent); color: var(--emerald); }
+.choice input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+.reveal { background: var(--bg-alt); padding: 20px; margin-bottom: 18px; border-left: 3px solid var(--gold); }
+.info { background: var(--gold-soft); padding: 14px 16px; margin-bottom: 18px; font-size: .93rem; border-left: 3px solid var(--gold); }
+.error { color: var(--err); font-size: .92rem; min-height: 1.3em; margin-bottom: 6px; }
+.okmsg { color: var(--ok); font-weight: 600; min-height: 1.3em; margin-top: 10px; }
+.demo-flag { display: inline-block; font-size: .7rem; font-family: var(--display); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 4px 10px; margin-bottom: 18px; }
+
+/* Auth */
+.auth { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 80vh; padding: 0; }
+.auth-side { position: relative; color: #fff; display: flex; align-items: flex-end; background: #0d3b2e; }
+.auth-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.auth-side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,36,28,.2), rgba(8,36,28,.92)); }
+.auth-side div { position: relative; z-index: 1; padding: 48px; max-width: 480px; }
+.auth-side h2 { color: #fff; font-size: 2rem; margin-bottom: 12px; }
+.auth-side p { color: #dbe7e1; }
+.auth-main { padding: 56px max(16px, env(safe-area-inset-right, 0px)) 72px max(16px, 6vw); }
+.auth-card { width: 100%; max-width: 560px; }
+.auth-card h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 8px; }
+.auth-card .sub { color: var(--ink-soft); margin-bottom: 24px; }
+.progress { display: flex; gap: 6px; margin-bottom: 8px; }
+.progress span { flex: 1; height: 5px; background: var(--line); }
+.progress span.on { background: var(--gold); }
+.progress-label { font-size: .85rem; color: var(--ink-soft); margin-bottom: 24px; font-weight: 500; }
+.form-nav { display: flex; gap: 12px; margin-top: 8px; }
+.form-nav .btn { flex: 1; }
+.done-ok { width: 72px; height: 72px; border-radius: 50%; background: var(--gold-soft); display: grid; place-items: center; margin-bottom: 22px; color: var(--gold); }
+.switch-line { margin-top: 24px; color: var(--ink-soft); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+.contact-list li { display: flex; gap: 16px; }
+.contact-list .ic { width: 48px; height: 48px; background: var(--gold-soft); color: var(--gold); display: grid; place-items: center; flex: none; }
+.contact-list b { display: block; font-family: var(--display); }
+.contact-list span { color: var(--ink-soft); }
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; list-style: none; padding: 20px 44px 20px 0; font-family: var(--display); font-weight: 700; font-size: 1.04rem; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 1.6rem; font-weight: 400; color: var(--gold); }
+details[open] summary::after { content: "−"; }
+details p { padding-bottom: 20px; color: var(--ink-soft); max-width: 65ch; }
+.faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+
+/* Values */
+.value { border-top: 3px solid var(--gold); padding-top: 22px; }
+.value h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.value p { color: var(--ink-soft); font-size: .95rem; }
+.mv { background: #0d3b2e; color: #fff; padding: 36px; }
+.mv h3 { color: #e0b252; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+.mv p { font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.45; color: #fff; }
+
+/* Courses */
+.course { background: var(--card); border: 1px solid var(--line); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.course .tagrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { font-size: .74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg-alt); color: var(--ink-soft); }
+.course h3 { font-size: 1.1rem; }
+.course p { color: var(--ink-soft); font-size: .93rem; flex: 1; }
+
+/* Subscribe + footer */
+.subscribe { background: #c8962e; padding-block: 52px; }
+.subscribe .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+.subscribe h2 { color: #1a1405; font-size: clamp(1.35rem, 2.6vw, 1.85rem); max-width: 560px; }
+.sub-form { display: flex; flex-wrap: wrap; flex: 1 1 380px; max-width: 480px; }
+.sub-form input { flex: 1; min-width: 0; font: inherit; padding: 14px 18px; border: 0; border-radius: 4px 0 0 4px; background: #fff; color: #13201b; min-height: 52px; }
+.sub-form button { border-radius: 0 4px 4px 0; }
+.sub-msg { flex-basis: 100%; color: #1a1405; font-weight: 600; min-height: 1.2em; margin-top: 6px; }
+footer { background: var(--forest-2); color: var(--on-dark-soft); font-size: .93rem; }
+footer .wrap { padding-block: 72px 32px; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 56px; }
+footer .logo { color: #fff; margin-bottom: 18px; }
+footer .logo-text small { color: var(--on-dark-soft); }
+footer h4 { color: #fff; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px; }
+footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+footer a { color: var(--on-dark-soft); text-decoration: none; }
+footer a:hover { color: #e0b252; }
+.foot-base { border-top: 1px solid rgba(255,255,255,.12); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .82rem; }
+
+/* Dashboard */
+.dash { display: grid; grid-template-columns: 250px 1fr; min-height: 80vh; padding: 0; }
+.dash-side { background: var(--forest-2); color: #c6d6ce; padding: 28px 16px; }
+.dash-user { display: flex; gap: 12px; align-items: center; padding: 0 10px 22px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 16px; }
+.dash-user .av { width: 44px; height: 44px; border-radius: 50%; background: #c8962e; color: #1a1405; display: grid; place-items: center; font-family: var(--display); font-weight: 800; flex: none; }
+.dash-user b { color: #fff; display: block; font-family: var(--display); }
+.dash-user span { font-size: .8rem; }
+.dash-nav { display: grid; gap: 4px; }
+.dash-nav button { text-align: left; background: transparent; color: #c6d6ce; border: 0; padding: 12px 14px; font: inherit; font-family: var(--display); font-weight: 600; font-size: .94rem; cursor: pointer; border-radius: 4px; }
+.dash-nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
+.dash-nav button[aria-selected="true"] { background: #c8962e; color: #1a1405; }
+.dash-main { padding: 36px max(16px, env(safe-area-inset-right, 0px)) 64px 40px; background: var(--bg-alt); min-width: 0; }
+.dash-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 26px; }
+.dash-top h1 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 800; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.kpi { background: var(--card); border: 1px solid var(--line); padding: 20px; }
+.kpi small { display: block; color: var(--ink-soft); font-size: .84rem; margin-bottom: 4px; }
+.kpi strong { font-family: var(--display); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.panel { background: var(--card); border: 1px solid var(--line); padding: 24px; margin-bottom: 20px; min-width: 0; }
+.panel h2 { font-size: 1.15rem; margin-bottom: 16px; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.panel-head h2 { margin: 0; }
+.meter { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0 14px; }
+.meter span { display: block; height: 100%; background: var(--gold); }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 560px; }
+th { text-align: left; font-family: var(--display); font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+td { padding: 14px 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.status { font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.s-new { background: var(--gold-soft); color: #8a6414; }
+.s-transit { background: color-mix(in srgb, #2f6fd6 14%, transparent); color: #2f6fd6; }
+.s-done { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.s-req { background: color-mix(in srgb, #7a4fc9 14%, transparent); color: #7a4fc9; }
+:root[data-theme="dark"] .s-new { color: #e0b252; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .s-new { color: #e0b252; } }
+.mini-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.mini { border: 1px solid var(--line); background: var(--bg); }
+.mini img, .mini .noimg { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.mini .noimg { display: grid; place-items: center; background: var(--bg-alt); color: var(--ink-soft); font-size: .85rem; }
+.mini div.b { padding: 10px 12px; }
+.mini b { display: block; font-size: .92rem; }
+.mini span { color: var(--emerald); font-family: var(--display); font-weight: 700; font-size: .92rem; }
+.plan { background: var(--card); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.plan h3 { font-size: 1.08rem; }
+.plan p { color: var(--ink-soft); font-size: .92rem; flex: 1; }
+.plan .btn { align-self: flex-start; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: #0d3b2e; color: #fff; padding: 14px 22px; border-left: 4px solid #c8962e; font-weight: 600; box-shadow: 0 12px 30px -10px rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 50; max-width: calc(100% - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Edit mode (owner only) */
+.edit-toggle { font-family: var(--display); font-weight: 700; font-size: .8rem; background: #c8962e; color: #1a1405; border: 0; border-radius: 3px; padding: 6px 12px; cursor: pointer; }
+.edit-toggle:hover { background: #e0b252; }
+body.editing [data-ed] { outline: 2px dashed #c8962e; outline-offset: 3px; cursor: text; border-radius: 2px; }
+body.editing [data-ed]:hover { background: color-mix(in srgb, #c8962e 10%, transparent); }
+body.editing [data-ed]:focus { outline-style: solid; background: color-mix(in srgb, #c8962e 16%, transparent); }
+body.editing main, body.editing footer { padding-bottom: 96px; }
+body.editing .toast { bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+.editbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #0a2e24; color: #fff; border-top: 3px solid #c8962e; padding-top: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.editbar .inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.editbar p { color: #c6d6ce; font-size: .92rem; max-width: 60ch; }
+.editbar p b { color: #fff; }
+.editbar .acts { display: flex; gap: 10px; }
+.editbar .btn { min-height: 44px; padding: 10px 20px; }
+.editbar .btn-ghost[disabled], .editbar .btn-gold[disabled] { opacity: .6; cursor: wait; }
+
+/* Responsive */
+@media (max-width: 1000px) {
+  section { padding-block: 68px; }
+  .quick-card { grid-template-columns: 1fr; }
+  .quick-card a + a { border-left: 0; border-top: 1px solid var(--line); }
+  .facts-grid, .grid-4, .kpis { grid-template-columns: 1fr 1fr; }
+  .split, .faq-wrap, .contact-grid, .pd, .cart-layout { grid-template-columns: 1fr; gap: 44px; }
+  .media-frame { max-width: 520px; }
+  .media-frame .badge { right: 0; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .journey { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .auth { grid-template-columns: 1fr; }
+  .auth-side { min-height: 240px; }
+  .auth-side div { padding: 28px max(16px, env(safe-area-inset-left, 0px)); }
+  .auth-main { padding: 40px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+  .dash { grid-template-columns: 1fr; }
+  .dash-side { padding: 18px max(16px, env(safe-area-inset-left, 0px)); }
+  .dash-nav { grid-auto-flow: column; overflow-x: auto; }
+  .dash-nav button { white-space: nowrap; }
+  .dash-main { padding: 28px max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
+}
+@media (max-width: 640px) {
+  .hero .wrap { padding-block: 72px 130px; }
+  .hero-media::after { background: linear-gradient(180deg, rgba(8,36,28,.75), rgba(8,36,28,.92)); }
+  .ctas .btn { flex: 1 1 100%; }
+  .quick-card a { padding: 24px 20px; }
+  .grid-3, .grid-2, .journey, .foot-grid, .form-row, .choices { grid-template-columns: 1fr; }
+  .grid-4.products { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-4:not(.products) { grid-template-columns: 1fr; }
+  .sell-card { grid-column: 1 / -1; }
+  .person { min-height: 330px; }
+  .media-frame::before { left: -10px; bottom: -10px; }
+  .banner .wrap { padding-block: 52px 56px; }
+  .cart-item { grid-template-columns: 70px 1fr; }
+  .cart-item img { width: 70px; height: 70px; }
+  .cart-item .right { grid-column: 2; justify-items: start; text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14l2 2 4-4"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.5 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.5-3.8-9S9.4 5.5 12 3z"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4 0 4 1.4 4.5 4"/></g></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M17 9a4 4 0 010 6"/></g></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></g></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11l3-3 3 2 3-2 5 4-6 6-3-2-3 2-5-5z"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5z"/><path d="M20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5a1.5 1.5 0 001.5-1.5z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="utility">
+  <div class="wrap">
+    <span>Support line (call or WhatsApp): <strong>+234 817 143 8418</strong></span>
+    <div class="sizer" role="group" aria-label="Text size">
+      <span>Text size</span>
+      <button type="button" data-size="17" aria-label="Normal text">A</button>
+      <button type="button" data-size="19" aria-label="Large text">A+</button>
+      <button type="button" data-size="21" aria-label="Extra large text">A++</button>
+      <button type="button" class="edit-toggle" id="editToggle" hidden>✎ Edit website</button>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="EARnpreneurs home">
+      <span class="logo-mark" aria-hidden="true"><span>E</span></span>
+      <span class="logo-text"><b>EARn</b>preneurs<small>Inclusive enterprise</small></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#about" data-nav="about">About us</a>
+      <a href="#programmes" data-nav="programmes">Programmes</a>
+      <a href="#accelerator" data-nav="accelerator">Accelerator</a>
+      <a href="#marketplace" data-nav="marketplace">Marketplace</a>
+      <a href="#learning" data-nav="learning">Learning Hub</a>
+      <a href="#partner" data-nav="partner">Partner with us</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <div class="mobile-extra"><a class="btn btn-line" href="#login">Log in</a><a class="btn btn-gold" href="#register">Apply now</a></div>
+    </nav>
+    <div class="head-actions">
+      <a class="cart-link" href="#cart" aria-label="Shopping cart"><svg width="24" height="24"><use href="#i-cart"/></svg><span class="cart-count" id="cartCount" hidden>0</span></a>
+      <a class="login" href="#login">Log in</a>
+      <a class="btn btn-gold" href="#register">Apply now</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<div data-view="home">
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-media" role="img" aria-label="Two Nigerian women entrepreneurs making bead jewellery"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Inclusive enterprise for Nigeria</p>
+        <h1>Empowering entrepreneurs of <em>every ability</em> to build, sell and grow.</h1>
+        <p>EARnpreneurs gives entrepreneurs with special needs and micro and small businesses the market, funding, skills and support they need to thrive.</p>
+        <div class="ctas">
+          <a class="btn btn-gold arrow" href="#accelerator">Apply to the Accelerator</a>
+          <a class="btn btn-ghost" href="#register">Open your free shop</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="quick"><div class="wrap">
+    <nav class="quick-card" aria-label="Quick actions">
+      <a href="#marketplace"><span class="num">01</span><div><h3>Sell your products</h3><p>Open a free shop, receive orders and get paid safely.</p></div></a>
+      <a href="#accelerator"><span class="num">02</span><div><h3>Get funding</h3><p>Join the accelerator and pitch to our investor community.</p></div></a>
+      <a href="#learning"><span class="num">03</span><div><h3>Learn and grow</h3><p>Practical lessons, mentors and a community of peers.</p></div></a>
+    </nav>
+  </div></div>
+  <section class="facts" aria-label="Key facts"><div class="wrap facts-grid">
+    <div class="fact"><strong>₦0</strong><span>to join and open your shop</span></div>
+    <div class="fact"><strong>3 steps</strong><span>from sign-up to your first sale</span></div>
+    <div class="fact"><strong>7 days</strong><span>to receive full payment after delivery</span></div>
+    <div class="fact"><strong>6 ways</strong><span>we support your business growth</span></div>
+  </div></section>
+  <section><div class="wrap split">
+    <div class="media-frame"><img src="img/wheelchair.jpg" alt="A woman who uses a wheelchair working in her kitchen" loading="lazy"><div class="badge"><span>Our promise</span>Ability should never limit opportunity.</div></div>
+    <div>
+      <p class="eyebrow">Who we are</p>
+      <h2 class="h2">A digital home for inclusive commerce</h2>
+      <p class="lede">EARnpreneurs is built for entrepreneurs living with disabilities and for every micro and small business that needs a fair chance to grow. We combine a marketplace with the funding, mentoring, skills and manpower that small businesses rarely get.</p>
+      <ul class="ticks"><li>Simple to use, even with little experience of technology</li><li>Priority support for entrepreneurs with special needs</li><li>Dedicated membership for women in business</li><li>A path for young resellers to grow into entrepreneurs</li></ul>
+      <a class="btn btn-line" href="#about">More about us</a>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">What we do</p><h2 class="h2">Programmes that grow businesses</h2><p class="lede">From your first sale to your first investor, every programme is designed around the real needs of small business owners.</p></div><a class="btn btn-forest" href="#programmes">All programmes</a></div>
+    <div class="grid-3">
+      <a class="prog" href="#accelerator"><div class="ph"><img src="img/accelerator.jpg" alt="Entrepreneurs in a mentoring session" loading="lazy"></div><div class="body"><span class="kicker">Flagship</span><h3>Business Accelerator</h3><p>Training, mentoring and direct access to investors and crowdfunding.</p><span class="textlink">Learn more</span></div></a>
+      <a class="prog" href="#marketplace"><div class="ph"><img src="img/shop.jpg" alt="A shop owner at her counter" loading="lazy"></div><div class="body"><span class="kicker">Sell</span><h3>EARnpreneurs Marketplace</h3><p>List products, take orders and receive secure payments with delivery handled for you.</p><span class="textlink">Visit the marketplace</span></div></a>
+      <a class="prog" href="#learning"><div class="ph"><img src="img/learning.jpg" alt="Young entrepreneurs learning on a laptop" loading="lazy"></div><div class="body"><span class="kicker">Learn</span><h3>Online Learning Hub</h3><p>Short, practical lessons plus peer circles, mentors and apprenticeships.</p><span class="textlink">Start learning</span></div></a>
+    </div>
+  </div></section>
+  <section class="dark"><div class="dark-media" style="background-image:url('img/market.jpg')" aria-hidden="true"></div><div class="wrap">
+    <p class="eyebrow">The EARnpreneurs Business Accelerator</p>
+    <h2 class="h2">Your journey from small business to investment-ready</h2>
+    <ol class="journey"><li><h3>Apply</h3><p>Tell us about your business and its goals.</p></li><li><h3>Get selected</h3><p>Priority places for entrepreneurs with disabilities.</p></li><li><h3>Train and get mentored</h3><p>Build skills with our hub and business mentors.</p></li><li><h3>Pitch to investors</h3><p>Present to our investor community or crowdfund.</p></li></ol>
+    <div class="ctas"><a class="btn btn-gold arrow" href="#accelerator">See how the accelerator works</a></div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Who we serve</p><h2 class="h2">Built for those who are often left out</h2></div></div>
+    <div class="grid-4">
+      <a class="person" href="#register"><img src="img/portrait.jpg" alt="A young Nigerian woman smiling" loading="lazy"><div><h3>Women in business</h3><p>A dedicated women's membership with mentoring and funding.</p></div></a>
+      <a class="person" href="#register"><img src="img/tailor.jpg" alt="A tailor smiling at his sewing machine" loading="lazy"><div><h3>Micro and small businesses</h3><p>Artisans, traders and makers ready to reach more customers.</p></div></a>
+      <a class="person" href="#register"><img src="img/trader.jpg" alt="A young trader at a market stall" loading="lazy"><div><h3>Young resellers</h3><p>Under 18? Start as a reseller and become an entrepreneur at 18.</p></div></a>
+      <a class="person" href="#partner"><img src="img/investor.jpg" alt="A professional woman holding a tablet" loading="lazy"><div><h3>Customers and investors</h3><p>Buy from small businesses or invest in their growth.</p></div></a>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Marketplace</p><h2 class="h2">Shop from our entrepreneurs</h2><p class="lede">Every purchase directly supports a small business owner.</p></div><a class="btn btn-line" href="#marketplace">See all products</a></div>
+    <div class="grid-4 products" id="homeProducts"></div>
+  </div></section>
+  <section><div class="wrap split">
+    <div><p class="eyebrow">Partner with us</p><h2 class="h2">Together we can build an inclusive economy</h2><p class="lede">Investors, logistics companies, digital marketing firms and established businesses help us deliver funding, delivery, marketing and mentorship at scale.</p><a class="btn btn-forest arrow" href="#partner">Become a partner</a></div>
+    <div class="media-frame wide"><img src="img/accelerator.jpg" alt="A business meeting around a table" loading="lazy"></div>
+  </div></section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div data-view="about" hidden>
+  <section class="banner"><div class="banner-media" style="background-image:url('img/learning.jpg')"></div><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / About us</p>
+    <h1>About EARnpreneurs</h1>
+    <p>We exist so that disability, gender, age or a small start never stand in the way of a good business.</p>
+  </div></section>
+  <section><div class="wrap split">
+    <div class="media-frame"><img src="img/wheelchair.jpg" alt="A woman who uses a wheelchair working in her kitchen" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">Our story</p>
+      <h2 class="h2">Why we started</h2>
+      <div class="stack lede">
+        <p>Across Nigeria, millions of people already run small businesses or want to start one. Many of them, especially entrepreneurs living with disabilities, struggle to find customers, raise money and learn the skills they need to grow.</p>
+        <p>EARnpreneurs brings everything a small business needs into one simple platform: a place to sell, funding and investors, practical training, business registration support, delivery and people to hire.</p>
+        <p>We design every part of it for people who may have little experience with technology, so no one is left behind.</p>
+      </div>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap grid-2">
+    <div class="mv"><h3>Our mission</h3><p>To enable inclusive commerce by giving entrepreneurs with special needs and other micro and small businesses access to markets, funding, skills and manpower.</p></div>
+    <div class="mv" style="background:#17694a"><h3>Our vision</h3><p>A Nigeria where every entrepreneur, whatever their ability, can build a business that supports their family and community.</p></div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Our values</p><h2 class="h2">What guides our work</h2></div></div>
+    <div class="grid-4">
+      <div class="value"><h3>Inclusion</h3><p>We design for people of every ability first, not as an afterthought.</p></div>
+      <div class="value"><h3>Simplicity</h3><p>Plain words, big buttons and real people to help when needed.</p></div>
+      <div class="value"><h3>Trust</h3><p>Verified sellers, protected payments and honest dealings.</p></div>
+      <div class="value"><h3>Growth</h3><p>We measure success by how many businesses grow with us.</p></div>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">How we measure success</p><h2 class="h2">Our goals</h2></div></div>
+    <div class="grid-3">
+      <div class="box feature"><h3>A simple experience</h3><p>Rising customer satisfaction, measured through reviews and feedback.</p></div>
+      <div class="box feature"><h3>An inclusive community</h3><p>More entrepreneurs with special needs, small businesses and partners joining the platform.</p></div>
+      <div class="box feature"><h3>Real value for members</h3><p>More entrepreneurs receiving funding, mentoring and manpower, and more sales and new markets.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= PROGRAMMES ================= -->
+<div data-view="programmes" hidden>
+  <section class="banner"><div class="banner-media" style="background-image:url('img/accelerator.jpg')"></div><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / Programmes</p>
+    <h1>Our programmes</h1>
+    <p>Everything a small business needs to start, sell and scale, in one place.</p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="grid-3">
+      <a class="prog" href="#accelerator"><div class="ph"><img src="img/accelerator.jpg" alt="Entrepreneurs in a mentoring session" loading="lazy"></div><div class="body"><span class="kicker">Grow</span><h3>Business Accelerator</h3><p>A structured programme of training, mentoring and investor pitching for businesses ready to scale.</p><span class="textlink">Explore the accelerator</span></div></a>
+      <a class="prog" href="#marketplace"><div class="ph"><img src="img/shop.jpg" alt="A shop owner at her counter" loading="lazy"></div><div class="body"><span class="kicker">Sell</span><h3>Marketplace</h3><p>Your own free online shop with orders, secure payments and delivery.</p><span class="textlink">Visit the marketplace</span></div></a>
+      <a class="prog" href="#learning"><div class="ph"><img src="img/learning.jpg" alt="Young entrepreneurs learning together" loading="lazy"></div><div class="body"><span class="kicker">Learn</span><h3>Learning Hub and community</h3><p>Short lessons, peer circles, mentors and apprenticeships.</p><span class="textlink">Go to the Learning Hub</span></div></a>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Business support services</p><h2 class="h2">Help with the hard parts of running a business</h2><p class="lede">Register your interest in any service from your dashboard, and our team will guide you.</p></div></div>
+    <div class="grid-3">
+      <div class="box"><svg width="30" height="30"><use href="#i-doc"/></svg><h3>Business registration</h3><p>Help registering with CAC, getting NAFDAC approval and protecting your brand with copyright. We can support you with fees, including flexible payment.</p><a class="btn btn-line btn-sm" href="#register">Register interest</a></div>
+      <div class="box"><svg width="30" height="30"><use href="#i-globe"/></svg><h3>Export and new markets</h3><p>Our export plan prepares your products and paperwork so you can sell to buyers outside Nigeria.</p><a class="btn btn-line btn-sm" href="#register">Start exporting</a></div>
+      <div class="box"><svg width="30" height="30"><use href="#i-people"/></svg><h3>Hire manpower</h3><p>Find vetted full-time or short-term workers, or take on unpaid apprentices who want to learn your trade.</p><a class="btn btn-line btn-sm" href="#register">Find workers</a></div>
+      <div class="box"><svg width="30" height="30"><use href="#i-megaphone"/></svg><h3>Visibility and digital marketing</h3><p>Choose a visibility or digital marketing plan that fits your budget, delivered with our digital marketing partners.</p><a class="btn btn-line btn-sm" href="#register">See plans</a></div>
+      <div class="box"><svg width="30" height="30"><use href="#i-truck"/></svg><h3>Delivery and logistics</h3><p>Request a trusted delivery partner from your dashboard once an order is confirmed.</p><a class="btn btn-line btn-sm" href="#register">Learn more</a></div>
+      <div class="box"><svg width="30" height="30"><use href="#i-money"/></svg><h3>Funding and crowdfunding</h3><p>Connect with our investor community or raise money from the public for your business.</p><a class="btn btn-line btn-sm" href="#accelerator">Get funding</a></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= ACCELERATOR ================= -->
+<div data-view="accelerator" hidden>
+  <section class="banner"><div class="banner-media" style="background-image:url('img/market.jpg')"></div><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / <a href="#programmes">Programmes</a> / Accelerator</p>
+    <h1>The EARnpreneurs Business Accelerator</h1>
+    <p>Training, mentoring and investor access for small businesses that are ready to grow.</p>
+    <div class="ctas" style="margin-top:28px"><a class="btn btn-gold arrow" href="#register">Apply now</a></div>
+  </div></section>
+  <section><div class="wrap split">
+    <div>
+      <p class="eyebrow">About the programme</p>
+      <h2 class="h2">Get the money, skills and connections to scale</h2>
+      <p class="lede">Most small businesses don't fail for lack of effort. They lack capital, skills and the right people around them. The accelerator gives selected entrepreneurs all three, and ends with the chance to pitch for funding.</p>
+      <ul class="ticks"><li>Practical business training</li><li>One-to-one mentoring from established business owners</li><li>Help with registration, visibility and export</li><li>A pitch opportunity with our investor community</li></ul>
+    </div>
+    <div class="media-frame wide"><img src="img/accelerator.jpg" alt="Entrepreneurs in a mentoring meeting" loading="lazy"><div class="badge"><span>Next cohort</span>Dates to be announced</div></div>
+  </div></section>
+  <section class="alt"><div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="h2">Four stages</h2>
+    <ol class="journey light"><li><h3>Apply</h3><p>Register on the platform and fill in the accelerator application from your dashboard.</p></li><li><h3>Get selected</h3><p>We review applications, with priority places for entrepreneurs with disabilities and women.</p></li><li><h3>Train and get mentored</h3><p>Learn with the hub and meet regularly with a business mentor.</p></li><li><h3>Pitch to investors</h3><p>Present your business to investors or launch a crowdfunding campaign.</p></li></ol>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Eligibility</p><h2 class="h2">Who can apply</h2></div></div>
+    <div class="grid-3">
+      <div class="box feature"><h3>You run a business</h3><p>You already sell a product or service, or you are ready to start one.</p></div>
+      <div class="box feature"><h3>You are registered on EARnpreneurs</h3><p>Creating your account is free and takes about three minutes.</p></div>
+      <div class="box feature"><h3>You are 18 or older</h3><p>Young resellers can join the accelerator when they become entrepreneurs at 18.</p></div>
+    </div>
+  </div></section>
+  <section class="dark"><div class="dark-media" style="background-image:url('img/tailor.jpg')"></div><div class="wrap" style="text-align:center">
+    <h2 class="h2" style="margin-bottom:16px">Ready to grow your business?</h2>
+    <p class="lede" style="margin:0 auto 30px">Applying is free and open to all registered sellers.</p>
+    <a class="btn btn-gold arrow" href="#register">Start your application</a>
+  </div></section>
+</div>
+
+<!-- ================= LEARNING ================= -->
+<div data-view="learning" hidden>
+  <section class="banner"><div class="banner-media" style="background-image:url('img/learning.jpg')"></div><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / <a href="#programmes">Programmes</a> / Learning Hub</p>
+    <h1>Learning Hub and community</h1>
+    <p>Learn at your own pace, connect with other sellers and find a mentor.</p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Courses</p><h2 class="h2">Short lessons, real results</h2><p class="lede">Each course is made of short video and audio lessons you can follow on your phone. Sample course list:</p></div></div>
+    <div class="grid-3">
+      <div class="course"><div class="tagrow"><span class="tag">Beginner</span><span class="tag">Selling</span></div><h3>Selling online for beginners</h3><p>Take good product photos, write clear descriptions and handle your first orders.</p><a class="textlink" href="#register">Enrol free</a></div>
+      <div class="course"><div class="tagrow"><span class="tag">Beginner</span><span class="tag">Money</span></div><h3>Pricing and record keeping</h3><p>Work out your costs, set fair prices and keep simple records of sales and spending.</p><a class="textlink" href="#register">Enrol free</a></div>
+      <div class="course"><div class="tagrow"><span class="tag">Intermediate</span><span class="tag">Marketing</span></div><h3>Reaching more customers</h3><p>Use WhatsApp, social media and word of mouth to grow your customer base.</p><a class="textlink" href="#register">Enrol free</a></div>
+      <div class="course"><div class="tagrow"><span class="tag">Intermediate</span><span class="tag">Compliance</span></div><h3>Getting your business registered</h3><p>A step-by-step guide to CAC registration and NAFDAC approval.</p><a class="textlink" href="#register">Enrol free</a></div>
+      <div class="course"><div class="tagrow"><span class="tag">Advanced</span><span class="tag">Growth</span></div><h3>Preparing to pitch investors</h3><p>Tell your business story, know your numbers and present with confidence.</p><a class="textlink" href="#register">Enrol free</a></div>
+      <div class="course"><div class="tagrow"><span class="tag">Advanced</span><span class="tag">Export</span></div><h3>Export readiness</h3><p>Packaging, standards and paperwork for selling outside Nigeria.</p><a class="textlink" href="#register">Enrol free</a></div>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap split">
+    <div class="media-frame wide"><img src="img/tailor.jpg" alt="A tailor at work in his shop" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">Community</p>
+      <h2 class="h2">Learn from other entrepreneurs</h2>
+      <p class="lede">The entrepreneurs' board connects you with other sellers to share ideas, find suppliers and learn from people who have been where you are.</p>
+      <ul class="ticks"><li><b>Connect:</b> learn and share with other sellers</li><li><b>Apprentice:</b> learn a trade from an established business</li><li><b>Get mentored:</b> partner SMEs mentor entrepreneurs in our network</li></ul>
+      <a class="btn btn-forest" href="#register">Join the community</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= MARKETPLACE ================= -->
+<div data-view="marketplace" hidden>
+  <section class="banner"><div class="banner-media" style="background-image:url('img/crafts.jpg')"></div><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / Marketplace</p>
+    <h1>Marketplace</h1>
+    <p>Quality products and services from entrepreneurs across Nigeria.</p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="filters" role="group" aria-label="Filter by category" id="filters"></div>
+    <div class="grid-4 products" id="allProducts"></div>
+    <p class="note">Products shown are examples for this design preview. Photos from Unsplash.</p>
+  </div></section>
+  <section class="alt"><div class="wrap split">
+    <div><p class="eyebrow">For sellers</p><h2 class="h2">Sell on EARnpreneurs</h2><p class="lede">Open a free shop, upload photos of your products and start receiving orders. You get part of the payment straight away and the balance once the customer is happy.</p><div class="ctas"><a class="btn btn-gold" href="#register">Open my free shop</a><a class="btn btn-line" href="#dashboard">See a sample dashboard</a></div></div>
+    <div class="media-frame wide"><img src="img/shop.jpg" alt="A shop owner at her counter" loading="lazy"></div>
+  </div></section>
+</div>
+
+<!-- ================= PRODUCT ================= -->
+<div data-view="product" hidden>
+  <section style="padding-block:40px 88px"><div class="wrap">
+    <p class="crumbs" style="color:var(--ink-soft)"><a href="#home" style="color:var(--emerald)">Home</a> / <a href="#marketplace" style="color:var(--emerald)">Marketplace</a> / <span id="pdCrumb"></span></p>
+    <div class="pd">
+      <div class="pd-img"><img id="pdImg" src="" alt=""></div>
+      <div>
+        <span class="kicker" id="pdCat"></span>
+        <h1 id="pdName"></h1>
+        <p class="muted" id="pdDesc"></p>
+        <div class="price" id="pdPrice"></div>
+        <div class="qty"><button type="button" id="qtyMinus" aria-label="Fewer">−</button><output id="qtyOut">1</output><button type="button" id="qtyPlus" aria-label="More">+</button></div>
+        <div class="pd-actions"><button type="button" class="btn btn-gold" id="addCart">Add to cart</button><a class="btn btn-line" href="#cart">View cart</a></div>
+        <div class="seller-box"><span class="av" id="pdAv"></span><div><b id="pdSeller"></b><span id="pdLoc"></span></div></div>
+        <ul class="meta-list"><li><b>Delivery:</b> by a trusted EARnpreneurs logistics partner</li><li><b>Payment:</b> secure, held until you receive your order</li><li><b>Returns:</b> report a problem within 7 days of delivery</li></ul>
+      </div>
+    </div>
+    <h2 style="font-size:1.4rem;margin:72px 0 24px">More from our entrepreneurs</h2>
+    <div class="grid-4 products" id="moreProducts"></div>
+  </div></section>
+</div>
+
+<!-- ================= CART ================= -->
+<div data-view="cart" hidden>
+  <section class="banner"><div class="banner-media" style="background-image:url('img/baskets.jpg')"></div><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / <a href="#marketplace">Marketplace</a> / Cart</p>
+    <h1>Your cart</h1>
+  </div></section>
+  <section><div class="wrap cart-layout">
+    <div id="cartItems"></div>
+    <aside class="summary" id="cartSummary">
+      <h2 style="font-size:1.2rem;margin-bottom:12px">Order summary</h2>
+      <div class="row"><span>Items</span><span id="sumItems">₦0</span></div>
+      <div class="row"><span>Delivery</span><span id="sumDelivery">₦0</span></div>
+      <div class="row total"><span>Total</span><span id="sumTotal">₦0</span></div>
+      <button class="btn btn-gold" type="button" id="checkout">Checkout</button>
+      <p class="okmsg" id="checkoutMsg" role="status"></p>
+    </aside>
+  </div></section>
+</div>
+
+<!-- ================= PARTNER ================= -->
+<div data-view="partner" hidden>
+  <section class="banner"><div class="banner-media" style="background-image:url('img/investor.jpg')"></div><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / Partner with us</p>
+    <h1>Partner with us</h1>
+    <p>Join us in building an economy where every entrepreneur can succeed.</p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Ways to partner</p><h2 class="h2">How organisations work with us</h2></div></div>
+    <div class="grid-4">
+      <div class="box"><svg width="30" height="30"><use href="#i-money"/></svg><h3>Investors and funders</h3><p>Back vetted, accelerator-trained businesses or fund our grant and crowdfunding programmes.</p></div>
+      <div class="box"><svg width="30" height="30"><use href="#i-truck"/></svg><h3>Logistics companies</h3><p>Deliver orders for our sellers and get steady volume across Nigeria.</p></div>
+      <div class="box"><svg width="30" height="30"><use href="#i-megaphone"/></svg><h3>Digital marketing firms</h3><p>Deliver our visibility and digital marketing plans to sellers.</p></div>
+      <div class="box"><svg width="30" height="30"><use href="#i-hand"/></svg><h3>Established SMEs</h3><p>Mentor entrepreneurs, take on apprentices and source from our sellers.</p></div>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap split">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="h2">Tell us about your organisation</h2>
+      <p class="lede">Fill in the form and our partnerships team will contact you within a few working days.</p>
+    </div>
+    <form class="form-card" id="partnerForm" novalidate>
+      <span class="demo-flag">Design preview · no data is saved</span>
+      <div class="form-row">
+        <div class="field"><label for="p-org">Organisation name</label><input type="text" id="p-org"></div>
+        <div class="field"><label for="p-name">Your name</label><input type="text" id="p-name"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="p-email">Email</label><input type="text" id="p-email" autocomplete="email"></div>
+        <div class="field"><label for="p-type">Type of partnership</label><select id="p-type"><option>Investor or funder</option><option>Logistics</option><option>Digital marketing</option><option>Mentor / SME</option><option>Other</option></select></div>
+      </div>
+      <div class="field"><label for="p-msg">How would you like to work with us?</label><textarea id="p-msg"></textarea></div>
+      <p class="error" id="pErr" role="alert"></p>
+      <button class="btn btn-forest" type="submit">Send enquiry</button>
+      <p class="okmsg" id="pOk" role="status"></p>
+    </form>
+  </div></section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div data-view="contact" hidden>
+  <section class="banner"><div class="banner-media" style="background-image:url('img/portrait.jpg')"></div><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / Contact</p>
+    <h1>Contact us</h1>
+    <p>We are here to help. Call, WhatsApp, email or send us a message.</p>
+  </div></section>
+  <section><div class="wrap contact-grid">
+    <div>
+      <h2 class="h2" style="font-size:1.7rem;margin-bottom:28px">Talk to a real person</h2>
+      <ul class="contact-list">
+        <li><span class="ic"><svg width="22" height="22"><use href="#i-phone"/></svg></span><div><b>Phone and WhatsApp</b><span>+234 817 143 8418</span></div></li>
+        <li><span class="ic"><svg width="22" height="22"><use href="#i-mail"/></svg></span><div><b>Email</b><span>hello@earnpreneurs.example</span></div></li>
+        <li><span class="ic"><svg width="22" height="22"><use href="#i-pin"/></svg></span><div><b>Office</b><span>Lagos, Nigeria</span></div></li>
+        <li><span class="ic"><svg width="22" height="22"><use href="#i-clock"/></svg></span><div><b>Support hours</b><span>Monday to Saturday, 8am to 6pm</span></div></li>
+      </ul>
+    </div>
+    <form class="form-card" id="contactForm" novalidate>
+      <span class="demo-flag">Design preview · no data is saved</span>
+      <div class="form-row">
+        <div class="field"><label for="c-name">Your name</label><input type="text" id="c-name" autocomplete="name"></div>
+        <div class="field"><label for="c-contact">Phone or email</label><input type="text" id="c-contact"></div>
+      </div>
+      <div class="field"><label for="c-topic">What is it about?</label><select id="c-topic"><option>Selling on EARnpreneurs</option><option>The accelerator</option><option>An order I placed</option><option>Payments</option><option>Something else</option></select></div>
+      <div class="field"><label for="c-msg">Your message</label><textarea id="c-msg"></textarea></div>
+      <p class="error" id="cErr" role="alert"></p>
+      <button class="btn btn-forest" type="submit">Send message</button>
+      <p class="okmsg" id="cOk" role="status"></p>
+    </form>
+  </div></section>
+  <section class="alt"><div class="wrap faq-wrap">
+    <div><p class="eyebrow">FAQs</p><h2 class="h2">Questions people ask us</h2></div>
+    <div>
+      <details><summary>How much does it cost to join?</summary><p>Joining and opening your shop is free. Optional services such as visibility and digital marketing plans have a fee, and you choose a plan that fits your budget.</p></details>
+      <details><summary>I am not good with computers. Can I still use EARnpreneurs?</summary><p>Yes. The platform is designed to be simple and works on any smartphone. Our support team can guide you through every step.</p></details>
+      <details><summary>When do I receive payment for my sales?</summary><p>You receive part of the payment immediately, and the balance one week after delivery, once the customer confirms the goods arrived in good condition.</p></details>
+      <details><summary>Why do you ask about disability?</summary><p>So we can offer the right support and priority places. We ask for an ID card or medical report to confirm it, and we keep your information private.</p></details>
+      <details><summary>My business is not registered. Can I still join?</summary><p>Yes. You can start selling right away, and we can help you register with CAC and obtain NAFDAC approval, with support for the fees.</p></details>
+      <details><summary>I am under 18. Can I join?</summary><p>Yes, as a Young Reseller. We will ask for proof of age, and invite you to become a full entrepreneur when you turn 18.</p></details>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= REGISTER ================= -->
+<div data-view="register" hidden>
+  <section class="auth">
+    <div class="auth-side"><img src="img/tailor.jpg" alt=""><div><h2>Join a community of builders.</h2><p>Create your free account to sell, learn, and apply to the Business Accelerator.</p></div></div>
+    <div class="auth-main">
+      <form class="auth-card" id="regForm" novalidate>
+        <span class="demo-flag">Design preview · no data is saved</span>
+        <div data-step="1">
+          <h1>Create your free account</h1>
+          <p class="sub">It takes about 3 minutes.</p>
+          <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+          <p class="progress-label">Step 1 of 3 · About you</p>
+          <div class="field"><label for="r-name">Full name</label><input type="text" id="r-name" autocomplete="name" placeholder="e.g. Amaka Okafor"></div>
+          <div class="field"><label for="r-contact">Phone number or email</label><span class="hint">We will send a code here to confirm it is you.</span><input type="text" id="r-contact" autocomplete="tel" placeholder="e.g. 0803 123 4567"></div>
+          <fieldset class="field"><legend>Sex</legend><div class="choices">
+            <label class="choice"><input type="radio" name="sex" id="r-sex-f" value="female"><span>Female</span></label>
+            <label class="choice"><input type="radio" name="sex" id="r-sex-m" value="male"><span>Male</span></label>
+          </div></fieldset>
+          <div class="field"><label for="r-dob">Date of birth</label><input type="date" id="r-dob"></div>
+          <p class="error" id="err1" role="alert"></p>
+          <div class="form-nav"><button type="button" class="btn btn-forest" data-next="2">Continue</button></div>
+        </div>
+        <div data-step="2" hidden>
+          <h1>Do you live with a disability?</h1>
+          <p class="sub">This helps us offer the right support. Your answer is private.</p>
+          <div class="progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></div>
+          <p class="progress-label">Step 2 of 3 · Support</p>
+          <fieldset class="field"><legend class="sr">Disability</legend><div class="choices">
+            <label class="choice"><input type="radio" name="dis" id="r-dis-y" value="yes"><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="dis" id="r-dis-n" value="no"><span>No</span></label>
+          </div></fieldset>
+          <div class="reveal" id="disBox" hidden>
+            <div class="field"><label for="r-distype">Type of disability</label>
+              <select id="r-distype"><option value="">Choose one</option><option>Physical / mobility</option><option>Visual (blind or low vision)</option><option>Hearing (deaf or hard of hearing)</option><option>Speech</option><option>Intellectual or learning</option><option>Other</option></select></div>
+            <fieldset class="field"><legend>Are you a member of a disability association?</legend><div class="choices">
+              <label class="choice"><input type="radio" name="assoc" id="r-assoc-y" value="yes"><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="assoc" id="r-assoc-n" value="no"><span>No</span></label>
+            </div></fieldset>
+            <p class="info">After you register, we will ask you to upload an ID card or medical report. You can do this later from your dashboard.</p>
+          </div>
+          <div class="reveal" id="noDisBox" hidden>
+            <fieldset class="field"><legend>How would you like to join?</legend><div class="choices">
+              <label class="choice"><input type="radio" name="role" id="r-role-s" value="seller" checked><span>As a seller</span></label>
+              <label class="choice"><input type="radio" name="role" id="r-role-c" value="customer"><span>As a customer</span></label>
+              <label class="choice"><input type="radio" name="role" id="r-role-i" value="investor"><span>As an investor</span></label>
+              <label class="choice"><input type="radio" name="role" id="r-role-o" value="other"><span>I face another challenge</span></label>
+            </div></fieldset>
+          </div>
+          <p class="error" id="err2" role="alert"></p>
+          <div class="form-nav"><button type="button" class="btn btn-line" data-next="1">Back</button><button type="button" class="btn btn-forest" data-next="3">Continue</button></div>
+        </div>
+        <div data-step="3" hidden>
+          <h1>Choose a password</h1>
+          <p class="sub">Use at least 8 letters or numbers.</p>
+          <div class="progress" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+          <p class="progress-label">Step 3 of 3 · Password</p>
+          <p class="info" id="acctText"></p>
+          <div class="field"><label for="r-pass">Password</label><input type="password" id="r-pass" autocomplete="new-password"></div>
+          <div class="field"><label for="r-pass2">Type the password again</label><input type="password" id="r-pass2" autocomplete="new-password"></div>
+          <p class="error" id="err3" role="alert"></p>
+          <div class="form-nav"><button type="button" class="btn btn-line" data-next="2">Back</button><button type="submit" class="btn btn-forest">Create my account</button></div>
+        </div>
+        <div data-step="4" hidden>
+          <div class="done-ok"><svg width="36" height="36"><use href="#i-check"/></svg></div>
+          <h1>Welcome to EARnpreneurs</h1>
+          <p class="sub" id="doneText"></p>
+          <div class="ctas"><a class="btn btn-gold" href="#dashboard">Go to my dashboard</a><a class="btn btn-line" href="#home">Home page</a></div>
+        </div>
+        <p class="switch-line" id="regSwitch">Already have an account? <a href="#login">Log in</a></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div data-view="login" hidden>
+  <section class="auth">
+    <div class="auth-side"><img src="img/shop.jpg" alt=""><div><h2>Welcome back.</h2><p>Check your orders, payments and programme updates.</p></div></div>
+    <div class="auth-main">
+      <form class="auth-card" id="loginForm" novalidate>
+        <span class="demo-flag">Design preview · any details will open the sample dashboard</span>
+        <h1>Log in</h1>
+        <p class="sub">Use the phone number or email you registered with.</p>
+        <div class="field"><label for="l-contact">Phone number or email</label><input type="text" id="l-contact" autocomplete="username"></div>
+        <div class="field"><label for="l-pass">Password</label><input type="password" id="l-pass" autocomplete="current-password"></div>
+        <p style="margin:-6px 0 18px"><a href="#login" id="forgot">I forgot my password</a></p>
+        <p class="error" id="errL" role="alert"></p>
+        <button type="submit" class="btn btn-forest" style="width:100%">Log in</button>
+        <p class="switch-line">New here? <a href="#register">Create a free account</a></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div data-view="dashboard" hidden>
+  <section class="dash">
+    <aside class="dash-side">
+      <div class="dash-user"><span class="av">AO</span><div><b>Amaka Okafor</b><span>Ada Crafts · Sample account</span></div></div>
+      <div class="dash-nav" role="tablist" aria-label="Dashboard sections">
+        <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+        <button type="button" role="tab" data-tab="products" aria-selected="false">My products</button>
+        <button type="button" role="tab" data-tab="orders" aria-selected="false">Orders</button>
+        <button type="button" role="tab" data-tab="payments" aria-selected="false">Payments</button>
+        <button type="button" role="tab" data-tab="grow" aria-selected="false">Grow my business</button>
+        <button type="button" role="tab" data-tab="profile" aria-selected="false">My profile</button>
+      </div>
+    </aside>
+    <div class="dash-main">
+      <span class="demo-flag">Sample dashboard · example figures</span>
+
+      <div data-panel="overview">
+        <div class="dash-top"><h1>Welcome back, Amaka</h1><button class="btn btn-gold btn-sm" type="button" data-goto="products">+ Add a product</button></div>
+        <div class="panel">
+          <div class="panel-head"><h2>Complete your profile</h2><span class="muted">60% done</span></div>
+          <div class="meter"><span style="width:60%"></span></div>
+          <p class="muted">Add your bank details and upload your verification document to receive payments and apply to the accelerator.</p>
+          <button class="btn btn-line btn-sm" type="button" data-goto="profile" style="margin-top:14px">Finish my profile</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>Sales this month</small><strong>₦186,400</strong></div>
+          <div class="kpi"><small>New orders</small><strong id="kNew">3</strong></div>
+          <div class="kpi"><small>Products listed</small><strong id="kProducts">4</strong></div>
+          <div class="kpi"><small>Balance to receive</small><strong>₦42,000</strong></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Recent orders</h2><button class="btn btn-line btn-sm" type="button" data-goto="orders">See all orders</button></div>
+          <div class="tablewrap"><table><thead><tr><th>Order</th><th>Item</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div>
+        </div>
+      </div>
+
+      <div data-panel="products" hidden>
+        <div class="dash-top"><h1>My products</h1></div>
+        <div class="panel">
+          <h2>Add a new product</h2>
+          <form id="addProduct" novalidate>
+            <div class="form-row">
+              <div class="field"><label for="ap-name">Product name</label><input type="text" id="ap-name" placeholder="e.g. Raffia hand fan"></div>
+              <div class="field"><label for="ap-cat">Type</label><select id="ap-cat"><option>Crafts</option><option>Fashion</option><option>Food</option><option>Beauty</option><option>Services</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="ap-price">Price (₦)</label><input type="number" id="ap-price" min="0" placeholder="e.g. 5000"></div>
+              <div class="field"><label for="ap-photo">Photo</label><input type="file" id="ap-photo" accept="image/*"><span class="hint">Take a photo with your phone or choose one.</span></div>
+            </div>
+            <p class="error" id="apErr" role="alert"></p>
+            <button class="btn btn-forest" type="submit">Add product</button>
+          </form>
+        </div>
+        <div class="panel"><h2>Listed products</h2><div class="mini-products" id="myProducts"></div></div>
+      </div>
+
+      <div data-panel="orders" hidden>
+        <div class="dash-top"><h1>Orders</h1></div>
+        <div class="panel">
+          <p class="muted" style="margin-bottom:14px">When you confirm an order, request a delivery partner to collect it.</p>
+          <div class="tablewrap"><table><thead><tr><th>Order</th><th>Item</th><th>Customer</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="allOrders"></tbody></table></div>
+        </div>
+      </div>
+
+      <div data-panel="payments" hidden>
+        <div class="dash-top"><h1>Payments</h1></div>
+        <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi"><small>Paid to you this month</small><strong>₦144,400</strong></div>
+          <div class="kpi"><small>Balance to receive</small><strong>₦42,000</strong></div>
+          <div class="kpi"><small>Next payout</small><strong>20 Nov</strong></div>
+        </div>
+        <div class="panel">
+          <h2>How you get paid</h2>
+          <p class="muted">You receive part of each payment as soon as the customer pays. The balance is paid one week after delivery, once the customer confirms the goods arrived in good condition.</p>
+        </div>
+        <div class="panel"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Order</th><th>Type</th><th>Amount</th></tr></thead><tbody>
+          <tr><td>11 Nov</td><td>#1042</td><td>Part payment</td><td>₦9,250</td></tr>
+          <tr><td>9 Nov</td><td>#1038</td><td>Balance</td><td>₦6,000</td></tr>
+          <tr><td>8 Nov</td><td>#1040</td><td>Part payment</td><td>₦4,500</td></tr>
+          <tr><td>2 Nov</td><td>#1031</td><td>Balance</td><td>₦12,000</td></tr>
+        </tbody></table></div></div>
+      </div>
+
+      <div data-panel="grow" hidden>
+        <div class="dash-top"><h1>Grow my business</h1></div>
+        <div class="grid-3">
+          <div class="plan"><span class="kicker">Accelerator</span><h3>Apply to the accelerator</h3><p>Training, mentors and the chance to pitch to investors.</p><button class="btn btn-gold btn-sm" type="button" data-toast="Accelerator application started (preview).">Apply now</button></div>
+          <div class="plan"><span class="kicker">Visibility</span><h3>Visibility plan</h3><p>Feature your products on the home page and in search.</p><button class="btn btn-line btn-sm" type="button" data-toast="Visibility plan selected (preview).">Choose plan</button></div>
+          <div class="plan"><span class="kicker">Customers</span><h3>Digital marketing plan</h3><p>Reach new customers online with our marketing partners.</p><button class="btn btn-line btn-sm" type="button" data-toast="Digital marketing plan selected (preview).">Choose plan</button></div>
+          <div class="plan"><span class="kicker">Export</span><h3>Export plan</h3><p>Get your products ready to sell outside Nigeria.</p><button class="btn btn-line btn-sm" type="button" data-toast="Export plan interest registered (preview).">Start exporting</button></div>
+          <div class="plan"><span class="kicker">Registration</span><h3>Register my business</h3><p>Help with CAC, NAFDAC and copyright, with fee support.</p><button class="btn btn-line btn-sm" type="button" data-toast="Registration interest recorded (preview).">Register interest</button></div>
+          <div class="plan"><span class="kicker">Manpower</span><h3>Hire workers or apprentices</h3><p>Post a role and choose from vetted applicants.</p><button class="btn btn-line btn-sm" type="button" data-toast="Job post started (preview).">Find people</button></div>
+        </div>
+      </div>
+
+      <div data-panel="profile" hidden>
+        <div class="dash-top"><h1>My profile</h1></div>
+        <form class="panel" id="profileForm" novalidate>
+          <h2>Personal details</h2>
+          <div class="form-row">
+            <div class="field"><label for="pf-edu">Highest education</label><select id="pf-edu"><option>Primary</option><option selected>Secondary</option><option>Diploma / NCE</option><option>Degree</option><option>Postgraduate</option></select></div>
+            <div class="field"><label for="pf-occ">Occupation / trade</label><input type="text" id="pf-occ" value="Craft maker"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="pf-res">Where do you live?</label><input type="text" id="pf-res" value="Enugu"></div>
+            <div class="field"><label for="pf-mar">Marital status</label><select id="pf-mar"><option>Single</option><option selected>Married</option><option>Widowed</option><option>Divorced</option></select></div>
+          </div>
+          <h2 style="margin-top:12px">Next of kin</h2>
+          <div class="form-row">
+            <div class="field"><label for="pf-nok">Full name</label><input type="text" id="pf-nok"></div>
+            <div class="field"><label for="pf-nokc">Phone or email</label><input type="text" id="pf-nokc"></div>
+          </div>
+          <h2 style="margin-top:12px">Bank details</h2>
+          <div class="form-row">
+            <div class="field"><label for="pf-bank">Bank</label><select id="pf-bank"><option value="">Choose your bank</option><option>Access Bank</option><option>First Bank</option><option>GTBank</option><option>UBA</option><option>Zenith Bank</option><option>Other</option></select></div>
+            <div class="field"><label for="pf-acct">Account name</label><input type="text" id="pf-acct"></div>
+          </div>
+          <h2 style="margin-top:12px">Business documents</h2>
+          <div class="form-row">
+            <div class="field"><label for="pf-cac">CAC number (if you have one)</label><input type="text" id="pf-cac"></div>
+            <div class="field"><label for="pf-nafdac">NAFDAC number (if you have one)</label><input type="text" id="pf-nafdac"></div>
+          </div>
+          <div class="field"><label for="pf-doc">Verification document</label><span class="hint">ID card or medical report for disability support, or proof of age for young resellers.</span><input type="file" id="pf-doc" accept="image/*,.pdf"></div>
+          <button class="btn btn-forest" type="submit">Save profile</button>
+          <p class="okmsg" id="pfOk" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div data-sub>
+  <div class="subscribe"><div class="wrap">
+    <h2>Get news on programmes, funding calls and training dates.</h2>
+    <form class="sub-form" id="subForm" novalidate>
+      <label class="sr" for="s-email">Email address</label>
+      <input type="text" id="s-email" placeholder="Your email address" autocomplete="email">
+      <button class="btn btn-forest" type="submit">Subscribe</button>
+      <p class="sub-msg" id="subMsg" role="status"></p>
+    </form>
+  </div></div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#home"><span class="logo-mark" aria-hidden="true"><span>E</span></span><span class="logo-text"><b>EARn</b>preneurs<small>Inclusive enterprise</small></span></a>
+        <p>A digital platform for entrepreneurs with special needs and other micro and small businesses.</p>
+      </div>
+      <div><h4>Programmes</h4><ul><li><a href="#accelerator">Business Accelerator</a></li><li><a href="#marketplace">Marketplace</a></li><li><a href="#learning">Learning Hub</a></li><li><a href="#programmes">Business support</a></li></ul></div>
+      <div><h4>Organisation</h4><ul><li><a href="#about">About us</a></li><li><a href="#partner">Partner with us</a></li><li><a href="#contact">Contact</a></li><li><a href="#dashboard">Seller dashboard</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>+234 817 143 8418</li><li>hello@earnpreneurs.example</li><li>Lagos, Nigeria</li></ul></div>
+    </div>
+    <div class="foot-base"><span>© 2026 EARnpreneurs. All rights reserved. Photos: Unsplash.</span><span>Privacy · Terms · Accessibility</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="editbar" id="editbar" hidden>
+  <div class="inner">
+    <p><b>Edit mode is on.</b> Click any outlined text and type to change it. Use the top menu to edit other pages, then save once.</p>
+    <div class="acts">
+      <button type="button" class="btn btn-ghost" id="editCancel">Cancel</button>
+      <button type="button" class="btn btn-gold" id="editSave">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var naira = function (n) { return '₦' + n.toLocaleString('en-NG'); };
+  var toastTimer;
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+
+  /* Text size */
+  var btns = document.querySelectorAll('.sizer button');
+  function setSize(px) { document.documentElement.style.setProperty('--base', px + 'px'); btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.size == px)); }); store('earn-size', String(px)); }
+  setSize(store('earn-size') || 17);
+  btns.forEach(function (b) { b.addEventListener('click', function () { setSize(b.dataset.size); }); });
+
+  /* Menu */
+  var header = document.querySelector('header.site'), menuBtn = $('menuBtn');
+  function closeMenu() { header.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; }
+  menuBtn.addEventListener('click', function () { var o = header.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.textContent = o ? 'Close' : 'Menu'; });
+
+  /* Products */
+  var products = [
+    { id: 1, name: 'Handwoven baskets, set of 3', cat: 'Crafts', price: 18500, seller: 'Ada Crafts', loc: 'Enugu', img: 'img/baskets.jpg', desc: 'Colourful baskets woven by hand from natural fibre. Great for storage, gifts and home décor.' },
+    { id: 2, name: 'Handmade décor collection', cat: 'Crafts', price: 9000, seller: 'Heritage Works', loc: 'Ibadan', img: 'img/crafts.jpg', desc: 'A mix of carved and woven pieces that bring warmth and character to any room.' },
+    { id: 3, name: 'Beaded jewellery set', cat: 'Fashion', price: 12000, seller: 'Kemi Beads', loc: 'Abeokuta', img: 'img/hero.jpg', desc: 'Necklace and bracelet made with hand-strung beads. Each set is unique.' },
+    { id: 4, name: 'Made-to-measure tailoring', cat: 'Services', price: 15000, seller: 'Tunde Stitches', loc: 'Lagos', img: 'img/tailor.jpg', desc: 'Native and corporate outfits sewn to your measurements. Price is from, depending on style and fabric.' },
+    { id: 5, name: 'Fresh plantain and banana bunch', cat: 'Food', price: 4500, seller: 'Grace Farm Produce', loc: 'Ogun', img: 'img/trader.jpg', desc: 'Fresh from the farm, delivered the same or next day within the city.' },
+    { id: 6, name: 'Household provisions bundle', cat: 'Food', price: 22000, seller: 'Mama Ngozi Stores', loc: 'Onitsha', img: 'img/shop.jpg', desc: 'Everyday essentials in one bundle: rice, oil, seasoning, soap and more.' }
+  ];
+  function card(p) { return '<a class="product" href="#product-' + p.id + '"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy"><div class="body"><span class="cat">' + p.cat + '</span><h3>' + p.name + '</h3><span class="seller">' + p.seller + ', ' + p.loc + '</span><span class="price">' + naira(p.price) + '</span></div></a>'; }
+  $('homeProducts').innerHTML = products.slice(0, 3).map(card).join('') + '<div class="sell-card"><h3>Have something to sell?</h3><p>Open your free shop in three simple steps and reach customers across Nigeria.</p><a class="btn btn-gold" href="#register">Open my shop</a></div>';
+  var cats = ['All', 'Crafts', 'Fashion', 'Food', 'Services'], curCat = 'All';
+  $('filters').innerHTML = cats.map(function (c) { return '<button type="button" class="chip" data-cat="' + c + '" aria-pressed="' + (c === 'All') + '">' + c + '</button>'; }).join('');
+  function renderAll() { $('allProducts').innerHTML = products.filter(function (p) { return curCat === 'All' || p.cat === curCat; }).map(card).join(''); }
+  $('filters').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; curCat = b.dataset.cat; this.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); }); renderAll(); });
+  renderAll();
+
+  /* Product page */
+  var current = null, qty = 1;
+  function showProduct(id) {
+    current = products.filter(function (p) { return p.id === id; })[0] || products[0]; qty = 1; $('qtyOut').textContent = '1';
+    $('pdImg').src = current.img; $('pdImg').alt = current.name; $('pdCrumb').textContent = current.name; $('pdCat').textContent = current.cat;
+    $('pdName').textContent = current.name; $('pdDesc').textContent = current.desc; $('pdPrice').textContent = naira(current.price);
+    $('pdSeller').textContent = current.seller; $('pdLoc').textContent = current.loc + ' · Verified seller';
+    $('pdAv').textContent = current.seller.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2);
+    $('moreProducts').innerHTML = products.filter(function (p) { return p.id !== current.id; }).slice(0, 4).map(card).join('');
+  }
+  $('qtyMinus').addEventListener('click', function () { qty = Math.max(1, qty - 1); $('qtyOut').textContent = qty; });
+  $('qtyPlus').addEventListener('click', function () { qty = Math.min(20, qty + 1); $('qtyOut').textContent = qty; });
+
+  /* Cart */
+  var cart = {}; try { cart = JSON.parse(store('earn-cart') || '{}') || {}; } catch (e) { cart = {}; }
+  function saveCart() { store('earn-cart', JSON.stringify(cart)); var n = Object.keys(cart).reduce(function (s, k) { return s + cart[k]; }, 0); $('cartCount').textContent = n; $('cartCount').hidden = n === 0; }
+  $('addCart').addEventListener('click', function () { cart[current.id] = (cart[current.id] || 0) + qty; saveCart(); toast(qty + ' × ' + current.name + ' added to your cart'); });
+  function renderCart() {
+    var ids = Object.keys(cart), sub = 0;
+    $('checkoutMsg').textContent = '';
+    if (!ids.length) { $('cartItems').innerHTML = '<div class="empty"><h2 style="font-size:1.3rem;margin-bottom:8px">Your cart is empty</h2><p class="muted" style="margin-bottom:20px">Find something you love from our entrepreneurs.</p><a class="btn btn-forest" href="#marketplace">Go to the marketplace</a></div>'; }
+    else {
+      $('cartItems').innerHTML = ids.map(function (id) { var p = products.filter(function (x) { return x.id == id; })[0]; if (!p) return ''; var line = p.price * cart[id]; sub += line;
+        return '<div class="cart-item"><img src="' + p.img + '" alt=""><div><h3>' + p.name + '</h3><p class="muted">' + p.seller + ' · Qty ' + cart[id] + '</p></div><div class="right"><b>' + naira(line) + '</b><button class="linkbtn" type="button" data-remove="' + id + '">Remove</button></div></div>'; }).join('');
+    }
+    var del = ids.length ? 2500 : 0;
+    $('sumItems').textContent = naira(sub); $('sumDelivery').textContent = naira(del); $('sumTotal').textContent = naira(sub + del);
+    $('checkout').disabled = !ids.length;
+  }
+  $('cartItems').addEventListener('click', function (e) { var b = e.target.closest('[data-remove]'); if (!b) return; delete cart[b.dataset.remove]; saveCart(); renderCart(); });
+  $('checkout').addEventListener('click', function () { $('checkoutMsg').textContent = 'On the live site, you would now pay securely. This preview does not take payments.'; });
+  saveCart();
+
+  /* Router */
+  var views = ['home','about','programmes','accelerator','learning','marketplace','product','cart','partner','contact','register','login','dashboard'];
+  var navFor = { product: 'marketplace', cart: 'marketplace' };
+  function route() {
+    var h = (location.hash || '#home').slice(1), view = h, m = /^product-(\d+)$/.exec(h);
+    if (m) { view = 'product'; showProduct(+m[1]); }
+    if (views.indexOf(view) < 0) view = 'home';
+    document.querySelectorAll('[data-view]').forEach(function (v) { v.hidden = v.dataset.view !== view; });
+    document.querySelector('[data-sub]').hidden = ['register','login','dashboard','cart','product'].indexOf(view) >= 0;
+    var nav = navFor[view] || view;
+    document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === nav); if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (view === 'cart') renderCart();
+    closeMenu(); window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route); route();
+
+  /* Register */
+  var form = $('regForm');
+  function val(n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }
+  function show(n) { form.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = s.dataset.step != n; }); $('regSwitch').hidden = n == 4; var h = form.querySelector('[data-step="' + n + '"] h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } }
+  function age(d) { var b = new Date(d), t = new Date(), a = t.getFullYear() - b.getFullYear(); if (t < new Date(t.getFullYear(), b.getMonth(), b.getDate())) a--; return a; }
+  form.querySelectorAll('input[name="dis"]').forEach(function (r) { r.addEventListener('change', function () { $('disBox').hidden = val('dis') !== 'yes'; $('noDisBox').hidden = val('dis') !== 'no'; }); });
+  function accountText() {
+    if (val('dis') === 'no' && val('role') === 'customer') return 'You are joining as a customer. You can shop from all our sellers.';
+    if (val('dis') === 'no' && val('role') === 'investor') return 'You are joining as an investor. We will introduce you to entrepreneurs ready for funding.';
+    var t = age($('r-dob').value) < 18 ? 'We will open a Young Reseller account for you. We will ask for proof of age, and invite you to become a full entrepreneur when you turn 18.' : 'We will open an Entrepreneur account for you.';
+    if (val('sex') === 'female') t += ' You will also join our women’s membership.';
+    return t;
+  }
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-next]'); if (!b) return;
+    var to = +b.dataset.next, cur = +b.closest('[data-step]').dataset.step;
+    if (to > cur && cur === 1) { var m = !$('r-name').value.trim() ? 'Please type your full name.' : !$('r-contact').value.trim() ? 'Please type your phone number or email.' : !val('sex') ? 'Please choose female or male.' : !$('r-dob').value ? 'Please enter your date of birth.' : ''; $('err1').textContent = m; if (m) return; }
+    if (to > cur && cur === 2) { var m2 = !val('dis') ? 'Please choose Yes or No.' : (val('dis') === 'yes' && !$('r-distype').value) ? 'Please choose the type of disability.' : ''; $('err2').textContent = m2; if (m2) return; $('acctText').textContent = accountText(); }
+    show(to);
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = $('r-pass').value, m = p.length < 8 ? 'Your password needs at least 8 letters or numbers.' : p !== $('r-pass2').value ? 'The two passwords do not match. Please type them again.' : '';
+    $('err3').textContent = m; if (m) return;
+    $('doneText').textContent = 'We have sent a code to ' + $('r-contact').value.trim() + '. Enter it to confirm your account. For this preview, you can open a sample dashboard now.';
+    show(4);
+  });
+
+  /* Login */
+  $('loginForm').addEventListener('submit', function (e) { e.preventDefault(); if (!$('l-contact').value.trim() || !$('l-pass').value) { $('errL').textContent = 'Please enter your phone number or email and your password.'; return; } $('errL').textContent = ''; location.hash = '#dashboard'; });
+  $('forgot').addEventListener('click', function (e) { e.preventDefault(); $('errL').textContent = 'On the live site, we will send a code to your phone or email so you can set a new password.'; });
+
+  /* Simple forms */
+  function simpleForm(id, fields, errId, okId, okText) {
+    $(id).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var missing = fields.some(function (f) { return !$(f).value.trim(); });
+      $(errId).textContent = missing ? 'Please fill in every field.' : '';
+      $(okId).textContent = missing ? '' : okText;
+    });
+  }
+  simpleForm('partnerForm', ['p-org', 'p-name', 'p-email', 'p-msg'], 'pErr', 'pOk', 'Thank you. On the live site, our partnerships team would receive this enquiry.');
+  simpleForm('contactForm', ['c-name', 'c-contact', 'c-msg'], 'cErr', 'cOk', 'Thank you. On the live site, our support team would reply to you.');
+  $('subForm').addEventListener('submit', function (e) { e.preventDefault(); var v = $('s-email').value.trim(); $('subMsg').textContent = /.+@.+\..+/.test(v) ? 'Thank you. This is a preview, so no email was saved.' : 'Please enter a valid email address.'; });
+
+  /* Dashboard */
+  function tab(name) {
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+  }
+  document.querySelector('.dash-nav').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab); });
+  document.querySelector('.dash-main').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-goto]'); if (g) { tab(g.dataset.goto); window.scrollTo(0, 0); }
+    var t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast);
+    var r = e.target.closest('[data-deliver]'); if (r) { var o = orders.filter(function (x) { return x.id == r.dataset.deliver; })[0]; o.status = 'req'; renderOrders(); toast('Delivery partner requested for order #' + o.id); }
+  });
+  var orders = [
+    { id: 1042, item: 'Handwoven baskets × 1', cust: 'Bisi A., Lagos', amt: 18500, status: 'new' },
+    { id: 1041, item: 'Raffia hand fan × 4', cust: 'Musa I., Abuja', amt: 14000, status: 'new' },
+    { id: 1040, item: 'Woven table mats × 2', cust: 'Chioma E., Enugu', amt: 9000, status: 'transit' },
+    { id: 1039, item: 'Handwoven baskets × 2', cust: 'Femi O., Ibadan', amt: 37000, status: 'new' },
+    { id: 1038, item: 'Raffia hand fan × 3', cust: 'Halima B., Kano', amt: 10500, status: 'done' }
+  ];
+  var statusLabel = { new: ['New', 's-new'], transit: ['On the way', 's-transit'], done: ['Delivered', 's-done'], req: ['Delivery requested', 's-req'] };
+  function row(o, action) { var s = statusLabel[o.status]; return '<tr><td>#' + o.id + '</td><td>' + o.item + '</td><td>' + o.cust + '</td><td>' + naira(o.amt) + '</td><td><span class="status ' + s[1] + '">' + s[0] + '</span></td>' + (action ? '<td>' + (o.status === 'new' ? '<button class="btn btn-line btn-sm" type="button" data-deliver="' + o.id + '">Request delivery</button>' : '') + '</td>' : '') + '</tr>'; }
+  function renderOrders() {
+    $('recentOrders').innerHTML = orders.slice(0, 3).map(function (o) { return row(o, false); }).join('');
+    $('allOrders').innerHTML = orders.map(function (o) { return row(o, true); }).join('');
+    $('kNew').textContent = orders.filter(function (o) { return o.status === 'new'; }).length;
+  }
+  renderOrders();
+  var mine = [
+    { name: 'Handwoven baskets, set of 3', price: 18500, img: 'img/baskets.jpg' },
+    { name: 'Raffia hand fan', price: 3500, img: 'img/crafts.jpg' },
+    { name: 'Woven table mats, pair', price: 4500, img: 'img/baskets.jpg' },
+    { name: 'Beaded keyholder', price: 2000, img: 'img/hero.jpg' }
+  ];
+  function renderMine() {
+    $('myProducts').innerHTML = mine.map(function (p) { return '<div class="mini">' + (p.img ? '<img src="' + p.img + '" alt="">' : '<div class="noimg">No photo yet</div>') + '<div class="b"><b>' + p.name.replace(/</g, '&lt;') + '</b><span>' + naira(p.price) + '</span></div></div>'; }).join('');
+    $('kProducts').textContent = mine.length;
+  }
+  renderMine();
+  $('addProduct').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('ap-name').value.trim(), price = parseInt($('ap-price').value, 10), file = $('ap-photo').files[0];
+    var m = !name ? 'Please type the product name.' : !(price > 0) ? 'Please enter a price.' : '';
+    $('apErr').textContent = m; if (m) return;
+    function add(src) { mine.unshift({ name: name, price: price, img: src }); renderMine(); e.target.reset(); toast('Product added to your shop (preview)'); }
+    if (file) { var rd = new FileReader(); rd.onload = function () { add(rd.result); }; rd.readAsDataURL(file); } else add('');
+  });
+  $('profileForm').addEventListener('submit', function (e) { e.preventDefault(); $('pfOk').textContent = 'Profile saved (preview only, nothing is stored).'; });
+})();
+</script>
+
+<script>
+/* Edit mode: the owner edits text in place; changes are saved to content.json (keyed by each text's original wording) and applied on every load. */
+(function () {
+  var SEL = 'h1,h2,h3,h4,p,li,summary,a.btn,.textlink,.kicker,.eyebrow,.fact strong,.fact span,.utility strong,.logo-text small';
+  var SKIP = 'form,.editbar,.toast,.quick-card .num,#homeProducts,#allProducts,#moreProducts,#cartItems,[data-view="product"],[data-view="cart"],[data-view="dashboard"],.mobile-extra,.head-actions,.sizer';
+  var INLINE = { EM: 1, B: 1, STRONG: 1, BR: 1 };
+  var orig = new Map(), map = {}, editing = false, art = null, els = [];
+  var bar = document.getElementById('editbar'), toggle = document.getElementById('editToggle');
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function sanitize(html) {
+    var t = document.createElement('template'); t.innerHTML = html;
+    (function clean(node) {
+      [].slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) return;
+        if (c.nodeType !== 1) { c.remove(); return; }
+        clean(c);
+        if (INLINE[c.tagName]) { while (c.attributes.length) c.removeAttribute(c.attributes[0].name); }
+        else { while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); }
+      });
+    })(t.content);
+    var d = document.createElement('div'); d.appendChild(t.content); return d.innerHTML.replace(/&nbsp;/g, ' ').trim();
+  }
+  function okEl(el) {
+    if (el.closest(SKIP) || !norm(el.textContent)) return false;
+    if (!(el.closest('main') || el.closest('footer') || el.closest('.utility') || el.closest('header'))) return false;
+    for (var i = 0; i < el.children.length; i++) if (!INLINE[el.children[i].tagName]) return false;
+    return true;
+  }
+  [].forEach.call(document.querySelectorAll(SEL), function (el) {
+    if (!okEl(el)) return;
+    els.push(el); orig.set(el, { key: norm(el.textContent), html: sanitize(el.innerHTML) });
+  });
+  function apply() { els.forEach(function (el) { var o = orig.get(el), v = map[o.key]; el.innerHTML = v != null ? sanitize(v) : o.html; }); }
+  fetch('content.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    .then(function (m) { map = (m && typeof m === 'object') ? m : {}; apply(); });
+
+  function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('show'); }, 3200); }
+  function setEditing(on) {
+    editing = on; document.body.classList.toggle('editing', on); bar.hidden = !on;
+    toggle.textContent = on ? 'Editing…' : '✎ Edit website'; toggle.disabled = on;
+    els.forEach(function (el) { if (on) { el.setAttribute('contenteditable', 'true'); el.setAttribute('data-ed', ''); } else { el.removeAttribute('contenteditable'); el.removeAttribute('data-ed'); } });
+  }
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var a = e.target.closest('a');
+    if (a && !a.closest('header nav.main') && !a.closest('.logo')) e.preventDefault();
+    if (e.target.closest('[data-ed]') && e.target.closest('summary')) e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (editing && e.key === 'Enter' && e.target.hasAttribute && e.target.hasAttribute('data-ed')) { e.preventDefault(); e.target.blur(); }
+  });
+  document.addEventListener('paste', function (e) {
+    if (!editing || !e.target.closest || !e.target.closest('[data-ed]')) return;
+    e.preventDefault(); var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text.replace(/\s+/g, ' '));
+  });
+  toggle.addEventListener('click', function () { setEditing(true); toast('Click any outlined text to change it'); });
+  document.getElementById('editCancel').addEventListener('click', function () { apply(); setEditing(false); toast('Changes discarded'); });
+  document.getElementById('editSave').addEventListener('click', function () {
+    var next = {}, changed = 0;
+    Object.keys(map).forEach(function (k) { next[k] = map[k]; });
+    els.forEach(function (el) {
+      var o = orig.get(el), now = sanitize(el.innerHTML), was = map[o.key] != null ? sanitize(map[o.key]) : o.html;
+      if (now === was) return;
+      changed++;
+      if (now === o.html || !norm(el.textContent)) delete next[o.key]; else next[o.key] = now;
+    });
+    if (!changed) { setEditing(false); toast('No changes to save'); return; }
+    if (!art) { toast('Saving is not available here. Ask Claude to make the change instead.'); return; }
+    var saveBtn = this; saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
+    art.publish({ 'content.json': { content: JSON.stringify(next, null, 1), contentType: 'application/json' } })
+      .then(function () { map = next; apply(); setEditing(false); toast('Saved. Everyone now sees your changes.'); })
+      .catch(function (err) {
+        var c = err && err.code;
+        if (c === 'conflict') { toast('Someone else saved first. The page is reloading.'); return; }
+        if (c === 'not_writer' || c === 'not_granted' || c === 'consent_required' || c === 'not_declared') { toast('You can view this website but not edit it.'); toggle.hidden = true; apply(); setEditing(false); return; }
+        if (c === 'capability_disabled' || c === 'capability_removed') { toast('Saving is not available in this view. Open the website on claude.ai to edit.'); }
+        else if (c === 'rate_limited') { toast('Saving too often. Wait a minute and try again.'); }
+        else { toast('Could not save. Please try again.'); }
+      })
+      .then(function () { saveBtn.disabled = false; saveBtn.textContent = 'Save changes'; });
+  });
+
+  if (window.claude && typeof window.claude.use === 'function') {
+    Promise.all([window.claude.use('artifact'), window.claude.use('user')]).then(function (r) {
+      art = r[0]; var user = r[1];
+      if (!art) return;
+      return Promise.resolve(user && user.canEdit ? user.canEdit() : null).then(function (can) { if (can !== false) toggle.hidden = false; });
+    }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>

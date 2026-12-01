@@ -1,0 +1,13 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Dependencies and build output (if a build step is added later)
+node_modules/
+dist/
+build/
+.env
+.env.*
