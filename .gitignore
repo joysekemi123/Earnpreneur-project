@@ -11,3 +11,7 @@ dist/
 build/
 .env
 .env.*
+
+# Output of the notebook when run locally
+notebook/earnpreneurs-site/
+notebook/earnpreneurs-site.zip
