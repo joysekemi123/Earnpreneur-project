@@ -34,6 +34,14 @@ img/           Photos (Unsplash) used by the pages and sample products
 - **Sample data:** products, seller orders and the dashboard figures are hard-coded example data in the main `<script>` (`products`, `orders`, `mine`).
 - **Browser storage:** the cart and the chosen text size are kept in `localStorage` (keys `earn-cart`, `earn-size`).
 
+## Code walkthrough notebook
+
+[`notebook/EARnpreneurs_website_code.ipynb`](notebook/EARnpreneurs_website_code.ipynb) explains the site's code section by section: the styles, icons, header, each of the 13 pages, the footer and the JavaScript, with the code for each part in its own cell. Running it rebuilds `index.html` (identical to the one in this repository), downloads the photos, previews the site and can download a zip.
+
+[Open it in Google Colab](https://colab.research.google.com/github/joysekemi123/Earnpreneur-project/blob/main/notebook/EARnpreneurs_website_code.ipynb), or run it in JupyterLab. Nothing needs installing.
+
+If `index.html` changes, the notebook needs regenerating so the two stay in step.
+
 ## What is a prototype only
 
 Nothing is sent to a server. These need a real backend before launch:
